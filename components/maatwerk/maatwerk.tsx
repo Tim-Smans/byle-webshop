@@ -10,10 +10,11 @@ const sculpturePrices = [
     { title: "Statement piece", price: "vanaf €350", description: "Een groter, uniek werk met complexe handopbouw en veel detail." },
 ]
 
-const paintingPrices = [
-    { title: "Kleinere werken", price: "vanaf ongeveer €95" },
-    { title: "Middelgrote werken", price: "meestal tussen €150 en €225" },
-    { title: "Grotere of meer complexe mixed-media werken", price: "vanaf ongeveer €250" },
+const paintingPrices: { title: string; price: string; description?: string }[] = [
+    { title: "Kleinere werken", price: "vanaf €95" },
+    { title: "Middelgrote werken", price: "meestal tussen €175 en €295" },
+    { title: "Grotere of complexere mixed-mediawerken", price: "vanaf €325" },
+    { title: "Statement pieces", price: "vanaf €495", description: "Grote formaten en intensieve handopbouw." },
 ]
 
 const conditions = [
@@ -205,12 +206,14 @@ const Maatwerk: FC = () => {
 
                             <ul className="mt-6 space-y-4">
                                 {paintingPrices.map((item) => (
-                                    <li
-                                        key={item.title}
-                                        className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-border/40 pb-4"
-                                    >
-                                        <span className="text-lg text-foreground font-medium">{item.title}</span>
-                                        <span className="text-secondary font-medium">{item.price}</span>
+                                    <li key={item.title} className="border-b border-border/40 pb-4">
+                                        <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                                            <span className="text-lg text-foreground font-medium">{item.title}</span>
+                                            <span className="text-secondary font-medium">{item.price}</span>
+                                        </div>
+                                        {item.description && (
+                                            <p className="mt-1 text-muted-foreground leading-relaxed">{item.description}</p>
+                                        )}
                                     </li>
                                 ))}
                             </ul>
