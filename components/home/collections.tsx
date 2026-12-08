@@ -1,6 +1,6 @@
 'use client'
 
-import Image from "next/image"
+import { EditableImage } from "@/components/shared/editable-image"
 import { ArrowRight } from "lucide-react"
 import { useEffect, useState } from "react"
 import { Collection } from "@/lib/types";
@@ -45,31 +45,34 @@ const Collections = () => {
                             className="group relative overflow-hidden rounded-lg cursor-pointer"
                         >
                             <div className="relative min-h-[280px] md:aspect-[4/3]">
-                                <Image
-                                    src={collection.thumbnailUrl}
+                                <EditableImage
+                                    slot={`collection.${collection.id}`}
+                                    label={`Collectie “${collection.title}” – omslagfoto op de homepagina`}
+                                    defaultSrc={collection.thumbnailUrl}
                                     alt={collection.title}
                                     fill
+                                    sizes="(max-width: 768px) 100vw, 50vw"
                                     className="object-cover group-hover:scale-105 transition-transform duration-700"
-                                />
+                                >
+                                    <div className="absolute inset-0 bg-gradient-to-t from-foreground/80 via-foreground/20 to-transparent" />
 
-                                <div className="absolute inset-0 bg-gradient-to-t from-foreground/80 via-foreground/20 to-transparent" />
+                                    <div className="absolute inset-0 p-6 sm:p-8 flex flex-col justify-end">
+                                        <h3 className="text-2xl sm:text-3xl font-medium text-background mb-2">
+                                            {collection.title}
+                                        </h3>
 
-                                <div className="absolute inset-0 p-6 sm:p-8 flex flex-col justify-end">
-                                    <h3 className="text-2xl sm:text-3xl font-medium text-background mb-2">
-                                        {collection.title}
-                                    </h3>
+                                        <p className="text-background/80 text-base mb-4 line-clamp-3 md:line-clamp-none">
+                                            {collection.description}
+                                        </p>
 
-                                    <p className="text-background/80 text-base mb-4 line-clamp-3 md:line-clamp-none">
-                                        {collection.description}
-                                    </p>
-
-                                    <Link href={`/gallery?collectionId=${collection.id}`}>
-                                        <div className="flex items-center gap-2 text-background font-sans text-sm font-medium tracking-wide group-hover:gap-3 transition-all">
-                                            <span>Kijk eens rond in de collectie</span>
-                                            <ArrowRight className="h-4 w-4" />
-                                        </div>
-                                    </Link>
-                                </div>
+                                        <Link href={`/gallery?collectionId=${collection.id}`}>
+                                            <div className="flex items-center gap-2 text-background font-sans text-sm font-medium tracking-wide group-hover:gap-3 transition-all">
+                                                <span>Kijk eens rond in de collectie</span>
+                                                <ArrowRight className="h-4 w-4" />
+                                            </div>
+                                        </Link>
+                                    </div>
+                                </EditableImage>
                             </div>
                         </div>
                     ))}

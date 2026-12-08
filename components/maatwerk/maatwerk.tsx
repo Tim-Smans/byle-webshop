@@ -1,6 +1,6 @@
 import { FC } from "react"
 import { Mail } from "lucide-react"
-import Image from "next/image"
+import { EditableImage } from "@/components/shared/editable-image"
 import StepsCarousel from "./steps-carousel"
 
 const sculpturePrices = [
@@ -95,8 +95,10 @@ const Maatwerk: FC = () => {
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
                     <div className="relative order-1 hidden lg:block">
                         <div className="relative rounded-lg overflow-hidden">
-                            <Image
-                                src="/images/step1.jpg"
+                            <EditableImage
+                                slot="maatwerk.intro"
+                                label="Kunstwerk op maat – foto bij de inleiding"
+                                defaultSrc="/images/step1.jpg"
                                 alt="Kunstwerk op maat"
                                 width={1055}
                                 height={1491}
@@ -153,8 +155,10 @@ const Maatwerk: FC = () => {
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
                     <div className="relative order-1 hidden lg:block">
                         <div className="relative rounded-lg overflow-hidden">
-                            <Image
-                                src="/images/step2.jpg"
+                            <EditableImage
+                                slot="maatwerk.beeld"
+                                label="Kunstwerk op maat – foto bij “Beeld op maat”"
+                                defaultSrc="/images/step2.jpg"
                                 alt="Beeld op maat"
                                 width={1055}
                                 height={1491}
@@ -230,8 +234,10 @@ const Maatwerk: FC = () => {
 
                         <div className="relative order-1 lg:order-2 hidden lg:block">
                             <div className="relative rounded-lg overflow-hidden">
-                                <Image
-                                    src="/images/step3.jpg"
+                                <EditableImage
+                                    slot="maatwerk.schilderij"
+                                    label="Kunstwerk op maat – foto bij “Schilderij op maat”"
+                                    defaultSrc="/images/step3.jpg"
                                     alt="Schilderij op maat"
                                     width={1055}
                                     height={1491}

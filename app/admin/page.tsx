@@ -370,6 +370,12 @@ export default async function AdminDashboard() {
                         icon={<Mail size={20} />}
                     />
                     <AdminLink
+                        href="/admin/opslag"
+                        title="Opslag"
+                        description="Hoeveel opslag de foto's gebruiken, en ongebruikte foto's opruimen"
+                        icon={<HardDrive size={20} />}
+                    />
+                    <AdminLink
                         href="/admin/migrate-images"
                         title="Afbeeldingen migreren"
                         description="Zet bestaande afbeeldingen om naar geoptimaliseerd formaat"

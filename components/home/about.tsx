@@ -1,6 +1,6 @@
 "use client"
 
-import Image from "next/image"
+import { EditableImage } from "@/components/shared/editable-image"
 import { Button } from "@/components/ui/button"
 import { FC, useEffect, useState } from "react"
 import { getStats, saveStatistics } from "@/lib/services/stats-service"
@@ -39,10 +39,13 @@ const About: FC = () => {
           {/* Image Side */}
           <div className="relative">
             <div className="relative aspect-3/4 rounded-lg overflow-hidden">
-              <Image
-                src="/images/about_me_image_newer.jpg"
+              <EditableImage
+                slot="home.about"
+                label="Homepagina – foto bij “Achter Art by Lé”"
+                defaultSrc="/images/about_me_image_newer.jpg"
                 alt="Artist at work"
                 fill
+                sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover"
               />
             </div>

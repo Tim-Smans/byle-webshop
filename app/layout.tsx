@@ -21,6 +21,8 @@ import { CartProvider } from "@/lib/context/cart-context";
 import { FeedbackProvider } from "@/lib/context/feedback-context";
 import AnnouncementBar from "@/components/announcements/announcement-bar";
 import { getAnnouncementBanner } from "@/lib/announcements/banner";
+import { SiteImagesProvider } from "@/lib/context/site-images-context";
+import { getSiteImages } from "@/lib/site-images/site-images";
 
 const oldStandard = Old_Standard_TT({
   subsets: ["latin"],
@@ -66,7 +68,7 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const banner = await getAnnouncementBanner();
+  const [banner, siteImages] = await Promise.all([getAnnouncementBanner(), getSiteImages()]);
 
   return (
     <html
@@ -84,19 +86,22 @@ export default async function RootLayout({
     >
       <body className="min-h-full flex flex-col">
         <Analytics/>
-        <CartProvider>
-          <FavoritesProvider>
-            <FeedbackProvider>
-              <Header banner={banner ? <AnnouncementBar banner={banner} /> : null} />
-              {/* Pushes the page down by the height of the banner */}
-              {banner && <div className="announcement-spacer shrink-0" aria-hidden />}
-              {children}
-              <Footer />
-              <FavoritesDrawer />
-              <CartDrawer />
-            </FeedbackProvider>
-          </FavoritesProvider>
-        </CartProvider>
+        {/* Site photos (hero, logo, ...) that admins can replace */}
+        <SiteImagesProvider initialImages={siteImages}>
+          <CartProvider>
+            <FavoritesProvider>
+              <FeedbackProvider>
+                <Header banner={banner ? <AnnouncementBar banner={banner} /> : null} />
+                {/* Pushes the page down by the height of the banner */}
+                {banner && <div className="announcement-spacer shrink-0" aria-hidden />}
+                {children}
+                <Footer />
+                <FavoritesDrawer />
+                <CartDrawer />
+              </FeedbackProvider>
+            </FavoritesProvider>
+          </CartProvider>
+        </SiteImagesProvider>
       </body>
     </html>
   );

@@ -1,5 +1,5 @@
 import Link from "next/link"
-import Image from "next/image"
+import { EditableImage } from "@/components/shared/editable-image"
 import { FaFacebook, FaInstagram } from "react-icons/fa"
 import { Mail, MapPin, Phone } from "lucide-react"
 import { FC } from "react"
@@ -26,11 +26,15 @@ const Footer: FC = () => {
           <div className="lg:col-span-2">
             <Link href="/" className="flex items-center gap-3 mb-6">
               <div className="relative h-16 w-16 rounded overflow-hidden">
-                <Image
-                  src="/images/iconthree.png"
+                <EditableImage
+                  slot="site.logo"
+                  label="Logo (bovenaan en onderaan elke pagina)"
+                  defaultSrc="/images/iconthree.png"
                   alt="By Lé Handcrafted Art"
                   fill
+                  sizes="64px"
                   className="object-cover"
+                  buttonClassName="top-0 right-0 h-7 w-7"
                 />
               </div>
               <div>

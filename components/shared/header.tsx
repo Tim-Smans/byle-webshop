@@ -1,7 +1,7 @@
 "use client"
 
 import Link from "next/link"
-import Image from "next/image"
+import { EditableImage } from "@/components/shared/editable-image"
 import { FC, ReactNode, useState } from "react"
 import { Menu, X, Heart, ShoppingBag } from "lucide-react"
 import { Button } from "@/components/ui/button"
@@ -37,11 +37,15 @@ const Header: FC<Props> = ({ banner }) => {
         {/* Logo */}
         <Link href="/" className="flex items-center gap-3 shrink-0">
           <div className="relative h-20 w-20">
-            <Image
-              src="/images/iconthree.png"
+            <EditableImage
+              slot="site.logo"
+              label="Logo (bovenaan en onderaan elke pagina)"
+              defaultSrc="/images/iconthree.png"
               alt="Art by Lé"
               fill
+              sizes="80px"
               className="object-cover rounded"
+              buttonClassName="top-0 right-0 h-7 w-7"
             />
           </div>
           <span className="hidden sm:block font-heading text-lg tracking-widest text-foreground">

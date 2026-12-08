@@ -1,6 +1,6 @@
 "use client"
 
-import Image from "next/image"
+import { EditableImage } from "@/components/shared/editable-image"
 import { FC, useState } from "react"
 import { ChevronLeft, ChevronRight } from "lucide-react"
 import { useSwipe } from "@/hooks/use-swipe"
@@ -40,14 +40,17 @@ const StepsCarousel: FC = () => {
                 {...swipeHandlers}
             >
                 {/* Full, uncropped photo on a soft cream background */}
-                <Image
-                    key={current.src}
-                    src={current.src}
+                <EditableImage
+                    key={index}
+                    slot={`maatwerk.carousel.${index + 1}`}
+                    label={`Kunstwerk op maat – carrousel, foto ${index + 1}: ${current.caption}`}
+                    defaultSrc={current.src}
                     alt={current.caption}
                     fill
                     sizes="(max-width: 768px) 100vw, 60vw"
                     className="object-contain transition-opacity duration-500"
                     priority={index === 0}
+                    buttonClassName="top-4 right-4"
                 />
 
                 {/* Navigation Arrows */}

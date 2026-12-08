@@ -1,4 +1,4 @@
-import Image from "next/image"
+import { EditableImage } from "@/components/shared/editable-image"
 import { Button } from "@/components/ui/button"
 import { ArrowRight } from "lucide-react"
 import { FC } from "react"
@@ -7,16 +7,20 @@ import Link from "next/link"
 const Hero: FC = () => {
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
-      {/* Background Image */}
-      <div className="absolute inset-0 z-0">
-        <Image
-          src="/images/banner_newly.jpg"
+      {/* Background Image (no z-index here, so the admin pencil can sit above the content) */}
+      <div className="absolute inset-0">
+        <EditableImage
+          slot="home.hero"
+          label="Homepagina – grote achtergrondfoto"
+          defaultSrc="/images/banner_newly.jpg"
           alt="Textured art background"
           fill
           className="object-cover"
           priority
-        />
-        <div className="absolute inset-0 bg-linear-to-b from-background/60 via-background/40 to-background" />
+          buttonClassName="top-40 right-4"
+        >
+          <div className="absolute inset-0 bg-linear-to-b from-background/60 via-background/40 to-background" />
+        </EditableImage>
       </div>
 
       {/* Content */}
