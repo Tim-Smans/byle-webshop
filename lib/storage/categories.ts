@@ -5,6 +5,7 @@ export const CATEGORIES = [
   "collection", // Collection cover
   "site", // Site photo shown now (hero, logo, ...)
   "order", // Only still used in orders (the art piece itself is gone)
+  "support", // Photo in a support ticket
   "other", // Mentioned in a text (description, CV, ...)
   "siteHistory", // Site photo that stood somewhere before (popup history)
   "unused", // Not used anywhere
@@ -32,6 +33,11 @@ export const CATEGORY_INFO: Record<Category, { label: string; description: strin
     label: "Enkel in bestellingen",
     description: "Het kunstwerk is verwijderd, maar de foto staat nog in bestellingen, mails en herroepingen",
     color: "bg-sky-600",
+  },
+  support: {
+    label: "Supporttickets",
+    description: "Foto's bij supporttickets",
+    color: "bg-teal-600",
   },
   other: {
     label: "In teksten",

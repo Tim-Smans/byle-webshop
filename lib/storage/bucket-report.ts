@@ -125,6 +125,17 @@ export async function getBucketReport(): Promise<BucketReport> {
     }
   })
 
+  // Photos in support tickets
+  try {
+    for (const row of await fetchAll(supabase, "SupportTicket", "id", "images")) {
+      for (const name of fileNamesIn(JSON.stringify(row))) mark(name, "support")
+    }
+  } catch (error) {
+    // Table not created yet (migration 012): no ticket photos uploaded either
+    const code = (error as { code?: string }).code
+    if (code !== "PGRST205" && code !== "42P01") throw error
+  }
+
   // Site photos: the newest per slot is shown now, the others are history
   let siteRows: Record<string, unknown>[] = []
   try {

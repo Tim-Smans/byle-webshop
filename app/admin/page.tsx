@@ -5,6 +5,7 @@ import { redirect } from "next/navigation"
 import LogoutButton from "@/components/admin/logout-button"
 import MoveSoldButton from "@/components/admin/move-sold-button"
 import { countOpenWithdrawals, countOrdersToPrepare, getRevenueThisMonth } from "@/lib/orders/admin-queries"
+import { countOpenTickets } from "@/lib/support/tickets"
 import {
     ImageIcon,
     Layers,
@@ -31,6 +32,7 @@ import {
     CreditCard,
     Percent,
     Megaphone,
+    LifeBuoy,
 } from "lucide-react"
 
 async function getDashboardStats() {
@@ -150,7 +152,12 @@ export default async function AdminDashboard() {
         redirect("/admin/login")
     }
 
-    const [stats, analytics, webshop] = await Promise.all([getDashboardStats(), getAnalyticsStats(), getWebshopStats()])
+    const [stats, analytics, webshop, openTickets] = await Promise.all([
+        getDashboardStats(),
+        getAnalyticsStats(),
+        getWebshopStats(),
+        countOpenTickets(),
+    ])
 
     return (
         <div className="min-h-screen px-6 pt-28 pb-10 max-w-5xl mx-auto">
@@ -356,6 +363,16 @@ export default async function AdminDashboard() {
                         title="Galerie bekijken"
                         description="Beheer bestaande werken: bewerk, verkoop of verwijder"
                         icon={<PaintbrushIcon size={20} />}
+                    />
+                    <AdminLink
+                        href="/admin/support"
+                        title="Support"
+                        description={
+                            openTickets > 0
+                                ? `${openTickets} open ticket${openTickets === 1 ? "" : "s"}`
+                                : "Een probleem of vraag melden, met foto's"
+                        }
+                        icon={<LifeBuoy size={20} />}
                     />
                     <AdminLink
                         href="/docs#admin"

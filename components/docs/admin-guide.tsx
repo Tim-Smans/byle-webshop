@@ -19,6 +19,7 @@ const TOPICS = [
     { id: "a-banner", title: "Banner" },
     { id: "a-termijnen", title: "Termijnen" },
     { id: "a-problemen", title: "Als iets misloopt" },
+    { id: "a-support", title: "Support" },
 ]
 
 const linkClass = "underline underline-offset-4"
@@ -326,7 +327,28 @@ export default function AdminGuide() {
                         <SubTitle>Een werk staat na een terugbetaling in de verkeerde collectie</SubTitle>
                         <p>Open het werk via <Ui>aanpassen</Ui> en kies de juiste collectie.</p>
                         <SubTitle>Iets anders</SubTitle>
-                        <p>Een aantal instellingen staat vast in de code: de levertermijn, de reservatietijd, het btw-regime en de teksten van de voorwaarden. Wil je daar iets aan veranderen, vraag het aan Tim.</p>
+                        <p>Een aantal instellingen staat vast in de code: de levertermijn, de reservatietijd, het btw-regime en de teksten van de voorwaarden. Wil je daar iets aan veranderen, maak dan een <a href="#a-support" className={linkClass}>supportticket</a> aan.</p>
+                    </Topic>
+
+                    <Topic id="a-support" title="Support">
+                        <p>Werkt er iets niet, heb je een vraag of wil je iets veranderd zien aan de webshop? Open <Link href="/admin/support" className={linkClass}>Support</Link> en klik op <Ui>Nieuw ticket</Ui>.</p>
+                        <Bullets>
+                            <li>Geef een korte <strong>titel</strong> en beschrijf in de <strong>beschrijving</strong> wat er gebeurde, op welke pagina, en wat je had verwacht.</li>
+                            <li>Voeg tot 10 <strong>foto&apos;s</strong> toe, bv. schermafbeeldingen. Je kan een schermafbeelding ook gewoon plakken (Ctrl+V) of foto&apos;s in het vak slepen.</li>
+                            <li>Na <Ui>Ticket aanmaken</Ui> krijgt Tim meteen een mail met het ticket en de foto&apos;s.</li>
+                        </Bullets>
+                        <p>Open een ticket om het te <Ui>Bewerken</Ui> of de status te wijzigen:</p>
+                        <Table
+                            head={["Status", "Betekenis"]}
+                            rows={[
+                                ["Open", "Nieuw, nog niet bekeken."],
+                                ["In behandeling", "Er wordt aan gewerkt."],
+                                ["Wacht op info", "Er is meer uitleg of een antwoord nodig."],
+                                ["Opgelost", "Het probleem is verholpen."],
+                                ["Gesloten", "Afgesloten zonder (verdere) actie."],
+                            ]}
+                        />
+                        <p>Tickets met de status Opgelost of Gesloten staan onder <strong>Afgehandeld</strong>.</p>
                     </Topic>
                 </div>
             </div>
