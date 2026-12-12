@@ -21,14 +21,16 @@ const conditions = [
     {
         title: "Aanbetaling",
         paragraphs: [
-            "Na akkoord wordt een aanbetaling van 25% gevraagd.",
-            "Zodra deze ontvangen is, wordt de opdracht ingepland en kan ik de nodige materialen voorzien en starten met het werk.",
+            "Bij een persoonlijke kunstwerkopdracht wordt vooraf een richtprijs of vaste prijs besproken, afhankelijk van de complexiteit van het ontwerp.",
+            "Na akkoord wordt een aanbetaling gevraagd, afgestemd op de omvang van het kunstwerk en de benodigde materialen.",
+            "Na ontvangst wordt de opdracht ingepland en start het creatieve proces."
         ],
     },
     {
         title: "Resterende betaling",
         paragraphs: [
-            "De resterende 75% wordt betaald wanneer het kunstwerk klaar is en vóór verzending of afhaling.",
+            "Het resterende bedrag wordt betaald zodra het kunstwerk klaar is en vóór verzending of afhaling.",
+            "Eventuele bijkomende kosten door tussentijdse wijzigingen aan het overeengekomen ontwerp worden steeds vooraf besproken en ter goedkeuring voorgelegd."
         ],
     },
     {
