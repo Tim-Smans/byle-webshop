@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button"
 import { useFavorites } from "@/lib/context/favorites-context"
 import { useCart } from "@/lib/context/cart-context"
 import AdminModeButton from "../admin/admin-mode-button"
+import AdminMenuLink from "../admin/admin-menu-link"
 
 const navigation = [
   { name: "Home", href: "/" },
@@ -125,6 +126,7 @@ const Header: FC<Props> = ({ banner }) => {
               </Link>
             ))}
           </div>
+          <AdminMenuLink onNavigate={() => setMobileMenuOpen(false)} />
         </div>
       )}
     </header>

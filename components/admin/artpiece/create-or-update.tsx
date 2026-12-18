@@ -1,6 +1,6 @@
 'use client'
 
-import { FC, useEffect, useState } from "react";
+import { FC, useEffect, useMemo, useState } from "react";
 import { supabase } from "@/lib/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -24,7 +24,8 @@ import MDEditor from "@uiw/react-md-editor";
 import {
     DndContext,
     closestCenter,
-    PointerSensor,
+    MouseSensor,
+    TouchSensor,
     useSensor,
     useSensors,
 } from "@dnd-kit/core";
@@ -102,8 +103,12 @@ const AdminCreateArtPiecePage: FC<Props> = ({ id, isEditMode }) => {
     const { showSuccess, showError } = useFeedback();
     const router = useRouter();
 
+    // Touch: hold a photo briefly to pick it up, so swiping still scrolls the
+    // page. (A PointerSensor does not work here: the browser takes the touch
+    // over for scrolling and cancels the drag.)
     const sensors = useSensors(
-        useSensor(PointerSensor, { activationConstraint: { distance: 5 } })
+        useSensor(MouseSensor, { activationConstraint: { distance: 5 } }),
+        useSensor(TouchSensor, { activationConstraint: { delay: 200, tolerance: 8 } })
     );
 
     useEffect(() => {
@@ -526,11 +531,14 @@ const AdminCreateArtPiecePage: FC<Props> = ({ id, isEditMode }) => {
                                     <p className="text-sm text-muted-foreground mt-2">
                                         {images.length} file(s) selected
                                     </p>
+                                    {images.length > 1 && (
+                                        <p className="hidden text-sm text-muted-foreground mt-1 [@media(hover:none)]:block">
+                                            Houd een foto even vast en sleep om de volgorde te wijzigen.
+                                        </p>
+                                    )}
 
                                     <DndContext
-                                        sensors={useSensors(
-                                            useSensor(PointerSensor, { activationConstraint: { distance: 5 } })
-                                        )}
+                                        sensors={sensors}
                                         collisionDetection={closestCenter}
                                         onDragEnd={({ active, over }) => {
                                             if (over && active.id !== over.id) {
@@ -680,10 +688,12 @@ function SortableThumbnail({ item, index, onRemove }: { item: ImageItem; index: 
         opacity: isDragging ? 0.4 : 1,
     };
 
-    const previewUrl =
-        item.type === "existing"
-            ? item.url!
-            : URL.createObjectURL(item.file!);
+    // Memoized: while dragging this renders on every move, and a new object URL
+    // each time would reload the photo
+    const previewUrl = useMemo(
+        () => (item.type === "existing" ? item.url! : URL.createObjectURL(item.file!)),
+        [item]
+    );
 
     return (
         <div
@@ -691,17 +701,19 @@ function SortableThumbnail({ item, index, onRemove }: { item: ImageItem; index: 
             style={style}
             {...attributes}
             {...listeners}
-            className="relative cursor-grab active:cursor-grabbing rounded overflow-hidden border border-border aspect-square w-full"
+            // No text selection or iOS image popup while holding a photo
+            className={`relative cursor-grab active:cursor-grabbing rounded overflow-hidden border border-border aspect-square w-full touch-manipulation select-none [-webkit-touch-callout:none] ${isDragging ? "z-10 ring-2 ring-primary" : ""}`}
         >
             <img
                 src={previewUrl}
                 alt=""
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover pointer-events-none"
                 draggable={false}
             />
             <button
                 type="button"
-                onPointerDown={(e) => e.stopPropagation()}
+                onMouseDown={(e) => e.stopPropagation()}
+                onTouchStart={(e) => e.stopPropagation()}
                 onClick={(e) => {
                     e.stopPropagation();
                     onRemove();
