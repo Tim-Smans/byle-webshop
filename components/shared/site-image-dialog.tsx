@@ -61,7 +61,7 @@ export function SiteImageDialog({ open, onOpenChange, slot, label, defaultSrc, c
           createdAt: row.createdAt,
           isOriginal: row.url === defaultSrc,
         }))
-        if (!items.some((item) => item.url === defaultSrc)) {
+        if (defaultSrc && !items.some((item) => item.url === defaultSrc)) {
           items.push({ url: defaultSrc, createdAt: null, isOriginal: true })
         }
         setHistory(items)

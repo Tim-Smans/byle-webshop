@@ -365,6 +365,12 @@ export default async function AdminDashboard() {
                         icon={<PaintbrushIcon size={20} />}
                     />
                     <AdminLink
+                        href="/admin/collecties"
+                        title="Collecties"
+                        description="Naam, beschrijving, omslagfoto en volgorde van de collecties"
+                        icon={<Layers size={20} />}
+                    />
+                    <AdminLink
                         href="/admin/support"
                         title="Support"
                         description={

@@ -15,6 +15,7 @@ const TOPICS = [
     { id: "a-facturen", title: "Facturen" },
     { id: "a-mails", title: "Automatische e-mails" },
     { id: "a-kunstwerken", title: "Kunstwerken" },
+    { id: "a-collecties", title: "Collecties" },
     { id: "a-kortingen", title: "Kortingen" },
     { id: "a-banner", title: "Banner" },
     { id: "a-termijnen", title: "Termijnen" },
@@ -240,6 +241,17 @@ export default function AdminGuide() {
                             <li><strong>Uitgelicht</strong> blijft staan als je een werk bewerkt.</li>
                             <li><strong>Formaat</strong> (klein of groot) bepaalt het verzendtarief. Kies het bij elk nieuw werk.</li>
                             <li><strong>Verzendinformatie</strong> in het formulier is een vrije tekst die bij het werk getoond wordt. De echte verzendkosten komen uit de tarieven onder Verzending.</li>
+                        </Bullets>
+                    </Topic>
+
+                    <Topic id="a-collecties" title="Collecties">
+                        <p>De collecties staan op de homepagina en in de filter van de galerie. Je beheert ze onder <Link href="/admin/collecties" className={linkClass}>Collecties</Link>.</p>
+                        <Bullets>
+                            <li><strong>Naam en beschrijving</strong>: klik op <Ui>Aanpassen</Ui>. De beschrijving staat op de homepagina onder de naam.</li>
+                            <li><strong>Omslagfoto</strong>: klik op de foto of op <Ui>Foto</Ui>. Upload een nieuwe foto of zet een foto terug die er eerder stond. Op de homepagina kan dat ook met het potloodje op de foto.</li>
+                            <li><strong>Volgorde</strong>: met de pijltjes. De homepagina en de galerie tonen de collecties in die volgorde.</li>
+                            <li><strong>Nieuwe collectie</strong>: vul onderaan een naam in en klik op <Ui>Collectie aanmaken</Ui>. Daarna kies je meteen de foto.</li>
+                            <li><strong>Verwijderen</strong> kan alleen als er geen kunstwerken meer in de collectie zitten. De collectie voor verkochte werken kan je niet verwijderen.</li>
                         </Bullets>
                     </Topic>
 

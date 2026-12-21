@@ -6,6 +6,7 @@ import { useEffect, useState } from "react"
 import { Collection } from "@/lib/types";
 import { getCollections } from "@/lib/services/collection-service";
 import Link from "next/link";
+import { collectionPhotoSlot } from "@/lib/collections/photo-slot";
 
 const Collections = () => {
     const [collections, setCollections] = useState<Collection[]>([]);
@@ -46,7 +47,7 @@ const Collections = () => {
                         >
                             <div className="relative min-h-[280px] md:aspect-[4/3]">
                                 <EditableImage
-                                    slot={`collection.${collection.id}`}
+                                    slot={collectionPhotoSlot(collection.id)}
                                     label={`Collectie “${collection.title}” – omslagfoto op de homepagina`}
                                     defaultSrc={collection.thumbnailUrl}
                                     alt={collection.title}
