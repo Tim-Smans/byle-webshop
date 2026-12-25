@@ -33,6 +33,7 @@ import {
     Percent,
     Megaphone,
     LifeBuoy,
+    PanelTop,
 } from "lucide-react"
 
 async function getDashboardStats() {
@@ -320,6 +321,12 @@ export default async function AdminDashboard() {
                         title="Banner"
                         description="Aankondigingen onder het menu, met kortingscode en aftelklok"
                         icon={<Megaphone size={20} />}
+                    />
+                    <AdminLink
+                        href="/admin/popup"
+                        title="Pop-up"
+                        description="Een venster dat na een paar seconden opent, bv. voor een expo"
+                        icon={<PanelTop size={20} />}
                     />
                     <AdminLink
                         href="/admin/verzending"

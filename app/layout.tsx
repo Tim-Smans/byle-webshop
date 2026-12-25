@@ -23,6 +23,8 @@ import AnnouncementBar from "@/components/announcements/announcement-bar";
 import { getAnnouncementBanner } from "@/lib/announcements/banner";
 import { SiteImagesProvider } from "@/lib/context/site-images-context";
 import { getSiteImages } from "@/lib/site-images/site-images";
+import SitePopup from "@/components/popup/site-popup";
+import { getSitePopup } from "@/lib/popup/popup";
 
 const oldStandard = Old_Standard_TT({
   subsets: ["latin"],
@@ -68,7 +70,11 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const [banner, siteImages] = await Promise.all([getAnnouncementBanner(), getSiteImages()]);
+  const [banner, siteImages, popup] = await Promise.all([
+    getAnnouncementBanner(),
+    getSiteImages(),
+    getSitePopup(),
+  ]);
 
   return (
     <html
@@ -98,6 +104,8 @@ export default async function RootLayout({
                 <Footer />
                 <FavoritesDrawer />
                 <CartDrawer />
+                {/* Pop-up managed under Admin > Pop-up */}
+                {popup && <SitePopup popup={popup} />}
               </FeedbackProvider>
             </FavoritesProvider>
           </CartProvider>

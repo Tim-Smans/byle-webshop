@@ -26,7 +26,7 @@ export const CATEGORY_INFO: Record<Category, { label: string; description: strin
   },
   site: {
     label: "Site-foto's",
-    description: "Foto's die nu op de site staan (achtergrond, logo, maatwerk, ...)",
+    description: "Foto's die nu op de site staan (achtergrond, logo, maatwerk, pop-up, ...)",
     color: "bg-emerald-600",
   },
   order: {

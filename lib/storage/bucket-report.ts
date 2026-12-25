@@ -36,6 +36,8 @@ const SOURCES: { table: string; orderBy: string; category: Category; optional?: 
   { table: "CvPage", orderBy: "id", category: "other" },
   { table: "SiteSetting", orderBy: "key", category: "other" },
   { table: "Announcement", orderBy: "id", category: "other" },
+  // Photo in a pop-up (migration 013)
+  { table: "Popup", orderBy: "id", category: "site", optional: true },
 ]
 
 const PAGE = 1000
@@ -116,7 +118,14 @@ export async function getBucketReport(): Promise<BucketReport> {
 
   const [bucketFiles, ...sourceRows] = await Promise.all([
     listBucket(supabase),
-    ...SOURCES.map((source) => fetchAll(supabase, source.table, source.orderBy)),
+    ...SOURCES.map((source) =>
+      fetchAll(supabase, source.table, source.orderBy).catch((error) => {
+        // Table not created yet: nothing in it can point to a photo either
+        const code = (error as { code?: string }).code
+        if (source.optional && (code === "PGRST205" || code === "42P01")) return []
+        throw error
+      })
+    ),
   ])
 
   SOURCES.forEach((source, i) => {

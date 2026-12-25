@@ -18,6 +18,7 @@ const TOPICS = [
     { id: "a-collecties", title: "Collecties" },
     { id: "a-kortingen", title: "Kortingen" },
     { id: "a-banner", title: "Banner" },
+    { id: "a-popup", title: "Pop-up" },
     { id: "a-termijnen", title: "Termijnen" },
     { id: "a-problemen", title: "Als iets misloopt" },
     { id: "a-support", title: "Support" },
@@ -306,6 +307,25 @@ export default function AdminGuide() {
                             <li>De link <strong>Werken in korting</strong> opent de galerie met alleen de werken die in korting staan.</li>
                             <li>Een bezoeker kan de banner wegklikken. Zolang die op de site rondklikt, blijft hij weg; bij een volgend bezoek of na het vernieuwen van de pagina staat hij er weer.</li>
                             <li>Hou de tekst kort. Op een gsm schuift een lange tekst langzaam heen en weer.</li>
+                        </Bullets>
+                    </Topic>
+
+                    <Topic id="a-popup" title="Pop-up">
+                        <p>Een pop-up is een venster dat na een paar seconden opent, bijvoorbeeld om een expo aan te kondigen. Je beheert hem onder <Link href="/admin/popup" className={linkClass}>Pop-up</Link>. Standaard heeft hij de kleuren en lettertypes van de website.</p>
+                        <Steps>
+                            <li>Klik op <Ui>Nieuwe pop-up</Ui>. Kies bovenaan of je vertrekt van de BALANS-pop-up of van dezelfde stijl met lege teksten.</li>
+                            <li>Vul de teksten in. Een leeg veld wordt niet getoond. Het voorbeeld rechts toont meteen hoe het eruitziet; wissel tussen computer en gsm, of klik op <Ui>Test als bezoeker</Ui>.</li>
+                            <li>Kies eventueel een foto, een knop, andere kleuren of een ander lettertype.</li>
+                            <li>Stel onder <strong>Wanneer en waar</strong> in vanaf wanneer, tot wanneer, na hoeveel seconden en hoe vaak bezoekers hem zien.</li>
+                            <li>Zet de schakelaar aan en klik op <Ui>Opslaan</Ui>.</li>
+                        </Steps>
+                        <Bullets>
+                            <li>Er is altijd hoogstens één pop-up te zien. Staan er meerdere aan in dezelfde periode, dan gaat de nieuwste voor. In de lijst zie je welke nu op de website staat.</li>
+                            <li><strong>Hoe vaak</strong>: standaard één keer per bezoek. Je kan ook kiezen voor één keer per aantal dagen, of maar één keer per bezoeker.</li>
+                            <li>De pop-up verschijnt nooit tijdens het afrekenen, op de winkelmand, bij een bestelling of in de admin.</li>
+                            <li><strong>Knop</strong>: naar een pagina van de webshop, naar het adres op Google Maps, of naar een andere link (die opent in een nieuw tabblad).</li>
+                            <li>Onder <strong>Stijl</strong> kies je een kleurenset (bv. <strong>BALANS petrol &amp; goud</strong>, de kleuren van het oorspronkelijke ontwerp) of elke kleur apart. Met <Ui>Standaardstijl</Ui> zet je kleuren, lettertype, hoeken, kader en ornament terug zoals de website.</li>
+                            <li>Met het kopieer-icoontje maak je een kopie, om een nieuwe pop-up te beginnen van een bestaande.</li>
                         </Bullets>
                     </Topic>
 
